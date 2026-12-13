@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: tbd-gemini-service
+  labels:
+    app.kubernetes.io/name: tbd-gemini-service
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: tbd-gemini-service
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http

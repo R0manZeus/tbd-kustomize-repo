@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../macro-service/overlays/staging
+  - ../../centralbank-service/overlays/staging
+  - ../../cot-service/overlays/staging
+  - ../../gemini-service/overlays/staging
+  - ../../scoring-service/overlays/staging
+  - ../../events-service/overlays/staging
+  - ../../journal-service/overlays/staging
+  - ../../identity-service/overlays/staging
+  - ../../frontend/overlays/staging

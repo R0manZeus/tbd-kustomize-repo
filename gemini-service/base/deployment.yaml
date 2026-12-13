@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tbd-gemini-service
+  labels:
+    app.kubernetes.io/name: tbd-gemini-service
+    app.kubernetes.io/part-of: tradedbydesign
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tbd-gemini-service
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: tbd-gemini-service
+        app.kubernetes.io/part-of: tradedbydesign
+      annotations:
+        dapr.io/enabled: 'true'
+        dapr.io/app-id: tbd-gemini-service
+        dapr.io/app-port: '8000'
+        dapr.io/log-level: info
+        dapr.io/log-as-json: 'true'
+        dapr.io/config: tracing
+    spec:
+      automountServiceAccountToken: true
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: gemini
+        image: tbd-gemini-service:local
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: tbd-runtime-config
+        env:
+        - name: GEMINI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: tbd-service-secrets
+              key: gemini-api-key
+        startupProbe:
+          httpGet:
+            path: /health/live
+            port: http
+          failureThreshold: 30
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /health/ready
+            port: http
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health/live
+            port: http
+          periodSeconds: 20
+        resources:
+          requests:
+            cpu: 100m
+            memory: 160Mi
+          limits:
+            cpu: 1000m
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir: {}
