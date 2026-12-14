@@ -22,67 +22,67 @@ spec:
           type: RuntimeDefault
         fsGroup: 101
       containers:
-      - name: frontend
-        image: tradedbydesign-frontend:local
-        imagePullPolicy: IfNotPresent
-        ports:
-        - name: http
-          containerPort: 8080
-        env:
-        - name: API_BASE_URL
-          value: /api/v1
-        - name: KEYCLOAK_URL
-          value: http://auth.localhost
-        - name: KEYCLOAK_REALM
-          value: tradedbydesign
-        - name: KEYCLOAK_CLIENT_ID
-          value: tradedbydesign-frontend
-        - name: GOOGLE_IDENTITY_PROVIDER
-          value: google
-        startupProbe:
-          httpGet:
-            path: /health/live
-            port: http
-          failureThreshold: 20
-          periodSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /health/live
-            port: http
-          periodSeconds: 10
-        livenessProbe:
-          httpGet:
-            path: /health/live
-            port: http
-          periodSeconds: 20
-        resources:
-          requests:
-            cpu: 50m
-            memory: 64Mi
-          limits:
-            cpu: 300m
-            memory: 192Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          capabilities:
-            drop:
-            - ALL
-        volumeMounts:
-        - name: runtime-config
-          mountPath: /runtime-config
-        - name: nginx-cache
-          mountPath: /var/cache/nginx
-        - name: nginx-run
-          mountPath: /var/run
-        - name: tmp
-          mountPath: /tmp
+        - name: frontend
+          image: tradedbydesign-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: API_BASE_URL
+              value: /api/v1
+            - name: KEYCLOAK_URL
+              value: http://auth.localhost
+            - name: KEYCLOAK_REALM
+              value: tradedbydesign
+            - name: KEYCLOAK_CLIENT_ID
+              value: tradedbydesign-frontend
+            - name: GOOGLE_IDENTITY_PROVIDER
+              value: google
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            failureThreshold: 20
+            periodSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: http
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 300m
+              memory: 192Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: runtime-config
+              mountPath: /runtime-config
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+            - name: nginx-run
+              mountPath: /var/run
+            - name: tmp
+              mountPath: /tmp
       volumes:
-      - name: runtime-config
-        emptyDir: {}
-      - name: nginx-cache
-        emptyDir: {}
-      - name: nginx-run
-        emptyDir: {}
-      - name: tmp
-        emptyDir: {}
+        - name: runtime-config
+          emptyDir: {}
+        - name: nginx-cache
+          emptyDir: {}
+        - name: nginx-run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
