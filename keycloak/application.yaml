@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tbd-keycloak
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/R0manZeus/tbd-kustomize-repo.git
+    targetRevision: HEAD
+    path: keycloak/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: keycloak
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
