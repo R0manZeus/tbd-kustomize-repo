@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - deployment.yaml
 - service.yaml
+- secret.enc.yaml
 
 images:
 - name: tbd-identity
