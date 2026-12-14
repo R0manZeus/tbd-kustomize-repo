@@ -6,6 +6,6 @@ resources:
   - service.yaml
 
 images:
-  - name: tradedbydesign-frontend
-    newName: ghcr.io/r0manzeus/tradedbydesign-frontend
+  - name: tbd-frontend
+    newName: ghcr.io/r0manzeus/tbd-frontend
     newTag: latest
