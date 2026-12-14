@@ -8,4 +8,4 @@ resources:
 images:
 - name: tbd-frontend
   newName: ghcr.io/r0manzeus/tbd-frontend
-  newTag: 9ace709a7636c6d06ef89551521106705e8eef80
+  newTag: 1.0.0
