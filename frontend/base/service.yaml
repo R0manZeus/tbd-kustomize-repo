@@ -1,11 +1,11 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: tradedbydesign-frontend
+  name: tbd-frontend
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/name: tradedbydesign-frontend
+    app.kubernetes.io/name: tbd-frontend
   ports:
   - name: http
     port: 8080
