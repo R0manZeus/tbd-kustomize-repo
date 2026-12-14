@@ -2,10 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - deployment.yaml
-  - service.yaml
+- deployment.yaml
+- service.yaml
 
 images:
-  - name: tbd-frontend
-    newName: ghcr.io/r0manzeus/tbd-frontend
-    newTag: latest
+- name: tbd-frontend
+  newName: ghcr.io/r0manzeus/tbd-frontend
+  newTag: 9ace709a7636c6d06ef89551521106705e8eef80
