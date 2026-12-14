@@ -50,7 +50,7 @@ spec:
                   name: keycloak-credentials
                   key: admin-password
             - name: KC_HOSTNAME
-              value: http://auth.localhost
+              value: http://localhost:8080
             - name: KC_HEALTH_ENABLED
               value: "true"
           resources:
