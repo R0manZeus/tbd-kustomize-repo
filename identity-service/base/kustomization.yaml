@@ -6,6 +6,7 @@ resources:
 - service.yaml
 - secret.enc.yaml
 - configmap.yaml
+- dapr-config.yaml
 
 images:
 - name: tbd-identity

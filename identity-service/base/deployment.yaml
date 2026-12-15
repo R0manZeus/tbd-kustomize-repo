@@ -19,6 +19,7 @@ spec:
         dapr.io/enabled: 'true'
         dapr.io/app-id: tbd-identity-service
         dapr.io/app-port: '8000'
+        dapr.io/config: identity-access-control
         dapr.io/log-level: info
         dapr.io/log-as-json: 'true'
     spec:
