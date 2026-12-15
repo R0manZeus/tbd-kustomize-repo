@@ -11,4 +11,4 @@ resources:
 images:
 - name: tbd-identity
   newName: ghcr.io/r0manzeus/tbd-identity
-  newTag: 1.0.3
+  newTag: 1.0.4
