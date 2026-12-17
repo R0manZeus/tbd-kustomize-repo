@@ -3,4 +3,7 @@ kind: ConfigMap
 metadata:
   name: tbd-runtime-config
   namespace: tbd
-data: {}
+data:
+  OIDC_ISSUER: "http://localhost:8081/realms/tradedbydesign"
+  OIDC_JWKS_URL: "http://keycloak.keycloak.svc.cluster.local:8080/realms/tradedbydesign/protocol/openid-connect/certs"
+  OIDC_AUDIENCE: ""
