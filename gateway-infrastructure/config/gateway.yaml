@@ -1,4 +1,3 @@
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -10,6 +9,32 @@ spec:
     - name: http
       protocol: HTTP
       port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    - name: https-frontend
+      hostname: tradedbydesign.test
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: tbd-local-tls
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    - name: https-keycloak
+      hostname: auth.tradedbydesign.test
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: tbd-local-tls
       allowedRoutes:
         namespaces:
           from: All

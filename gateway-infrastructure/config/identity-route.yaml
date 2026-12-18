@@ -8,6 +8,9 @@ spec:
     - name: tbd-gateway
       namespace: envoy-gateway-system
       sectionName: http
+    - name: tbd-gateway
+      namespace: envoy-gateway-system
+      sectionName: https-frontend
   hostnames:
     - tradedbydesign.test
   rules:
