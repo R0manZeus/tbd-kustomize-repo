@@ -4,3 +4,8 @@ metadata:
   name: tbd-gateway
 spec:
   controllerName: gateway.envoyproxy.io/gatewayclass-controller
+  parametersRef:
+    group: gateway.envoyproxy.io
+    kind: EnvoyProxy
+    name: tbd-envoy-proxy
+    namespace: envoy-gateway-system
