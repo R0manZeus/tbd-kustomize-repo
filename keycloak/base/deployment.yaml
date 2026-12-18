@@ -50,7 +50,9 @@ spec:
                   name: keycloak-credentials
                   key: admin-password
             - name: KC_HOSTNAME
-              value: http://localhost:8081
+              value: http://auth.tradedbydesign.test
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
             - name: KC_HEALTH_ENABLED
               value: "true"
           resources:

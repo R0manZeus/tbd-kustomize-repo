@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: identity-route
+  namespace: tbd
+spec:
+  parentRefs:
+    - name: tbd-gateway
+      namespace: envoy-gateway-system
+      sectionName: http
+  hostnames:
+    - tradedbydesign.test
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/identity
+        - path:
+            type: PathPrefix
+            value: /api/v1/admin/identity
+      backendRefs:
+        - name: tbd-identity-service
+          port: 8000
