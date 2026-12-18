@@ -4,6 +4,6 @@ metadata:
   name: tbd-runtime-config
   namespace: tbd
 data:
-  OIDC_ISSUER: "http://auth.tradedbydesign.test/realms/tradedbydesign"
+  OIDC_ISSUER: "https://auth.tradedbydesign.test/realms/tradedbydesign"
   OIDC_JWKS_URL: "http://keycloak.keycloak.svc.cluster.local:8080/realms/tradedbydesign/protocol/openid-connect/certs"
   OIDC_AUDIENCE: ""

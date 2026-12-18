@@ -33,7 +33,7 @@ spec:
             - name: API_BASE_URL
               value: /api/v1
             - name: KEYCLOAK_URL
-              value: http://auth.tradedbydesign.test
+              value: https://auth.tradedbydesign.test
             - name: KEYCLOAK_REALM
               value: tradedbydesign
             - name: KEYCLOAK_CLIENT_ID
