@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tbd-gateway-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/R0manZeus/tbd-kustomize-repo.git
+    targetRevision: HEAD
+    path: gateway-infrastructure/config
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: envoy-gateway-system
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
