@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: journal
-        image: tbd-journal-service:local
+        image: tbd-journal
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
@@ -78,3 +78,4 @@ spec:
       volumes:
       - name: tmp
         emptyDir: {}
+
