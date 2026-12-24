@@ -9,4 +9,4 @@ resources:
 images:
 - name: tbd-journal
   newName: ghcr.io/r0manzeus/tbd-journal
-  newTag: 1.0.1
+  newTag: 1.0.2
