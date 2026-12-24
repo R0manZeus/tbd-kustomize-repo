@@ -8,3 +8,4 @@ resources:
   - identity-route.yaml
   - journal-route.yaml
   - keycloak-route.yaml
+  - scoring-route.yaml

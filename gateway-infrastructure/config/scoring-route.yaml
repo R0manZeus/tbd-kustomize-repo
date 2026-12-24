@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: scoring-route
+  namespace: tbd
+spec:
+  parentRefs:
+    - name: tbd-gateway
+      namespace: envoy-gateway-system
+      sectionName: http
+    - name: tbd-gateway
+      namespace: envoy-gateway-system
+      sectionName: https-frontend
+  hostnames:
+    - tradedbydesign.test
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/currency
+      backendRefs:
+        - name: tbd-scoring-service
+          port: 8000
