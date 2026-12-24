@@ -18,6 +18,9 @@ spec:
         - path:
             type: PathPrefix
             value: /api/v1/currency
+        - path:
+            type: PathPrefix
+            value: /api/v1/pairs
       backendRefs:
         - name: tbd-scoring-service
           port: 8000
