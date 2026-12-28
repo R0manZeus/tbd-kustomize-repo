@@ -7,3 +7,5 @@ data:
   OIDC_ISSUER: "https://auth.tradedbydesign.test/realms/tradedbydesign"
   OIDC_JWKS_URL: "http://keycloak.keycloak.svc.cluster.local:8080/realms/tradedbydesign/protocol/openid-connect/certs"
   OIDC_AUDIENCE: ""
+  IDENTITY_SERVICE_URL: "http://tbd-identity-service.tbd.svc.cluster.local:8000"
+  IDENTITY_BASE_URL: "http://tbd-identity-service.tbd.svc.cluster.local:8000"
