@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: gemini
-        image: tbd-gemini-service:local
+        image: tbd-gemini-service
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
