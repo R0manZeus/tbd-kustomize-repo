@@ -38,3 +38,15 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: https-argocd
+      hostname: argocd.tradedbydesign.test
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: tbd-local-tls
+      allowedRoutes:
+        namespaces:
+          from: All

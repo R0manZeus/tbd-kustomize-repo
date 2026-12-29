@@ -9,3 +9,4 @@ resources:
   - journal-route.yaml
   - keycloak-route.yaml
   - scoring-route.yaml
+  - argocd-route.yaml
