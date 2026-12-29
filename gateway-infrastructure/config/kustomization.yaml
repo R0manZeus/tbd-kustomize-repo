@@ -10,3 +10,4 @@ resources:
   - keycloak-route.yaml
   - scoring-route.yaml
   - argocd-route.yaml
+  - events-catalysts-route.yaml
