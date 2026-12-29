@@ -1,6 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
+  - macro-migrator-secret.enc.yaml
+  - migration-job.yaml
   - deployment.yaml
   - outbox-relay-deployment.yaml
   - service.yaml
