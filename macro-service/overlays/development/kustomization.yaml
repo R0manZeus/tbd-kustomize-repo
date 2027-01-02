@@ -6,7 +6,7 @@ resources:
 images:
 - name: tbd-macro-service
   newName: ghcr.io/r0manzeus/tbd-macro-service
-  newTag: 1.0.2
+  newTag: 1.0.3
 replicas:
 - count: 1
   name: tbd-macro-service
